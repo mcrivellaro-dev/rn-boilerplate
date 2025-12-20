@@ -1,0 +1,50 @@
+// import { Button } from '@react-navigation/elements';
+import { useNavigation } from '@react-navigation/native';
+import { View, Text, StyleSheet, Button } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+
+export function HomeScreen() {
+    const insets = useSafeAreaInsets();
+    const navigation: any = useNavigation()
+
+    return (
+        <View style={{
+            flex: 1,
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            paddingTop: insets.top,
+            paddingBottom: insets.bottom,
+            paddingLeft: insets.left,
+            paddingRight: insets.right,
+
+        }}>
+            <Text style={{
+                fontFamily: 'Roboto',
+                fontSize: 24,
+            }}>Home Screen</Text>
+            <Text style={styles.text1}>Home Screen</Text>
+            <Text style={styles.text2}>Home Screen</Text>
+            {/* <Link screen="Details">Go to Details</Link> */}
+            <Button title={'details'} onPress={() => {
+                navigation.navigate('details', { name: 'Jane' })
+            }}></Button>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    text1: {
+        fontFamily: 'Roboto',
+        fontSize: 24,
+    },
+    text2: {
+        fontFamily: 'Roboto-Italic',
+        fontSize: 32,
+    },
+    text3: {
+        fontFamily: 'Roboto',
+        fontSize: 32
+    },
+});
