@@ -1,5 +1,7 @@
 // import { Button } from '@react-navigation/elements';
 import { useNavigation } from '@react-navigation/native';
+import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { View, Text, StyleSheet, Button } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -7,6 +9,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 export function HomeScreen() {
     const insets = useSafeAreaInsets();
     const navigation: any = useNavigation()
+    const { t, i18n } = useTranslation();
+
+    useEffect(() => {
+        // i18n.changeLanguage('en');
+    }, [])
+
 
     return (
         <View style={{
@@ -25,7 +33,7 @@ export function HomeScreen() {
                 fontFamily: 'Roboto',
                 fontSize: 24,
             }}>Home Screen</Text>
-            <Text style={styles.text1}>Home Screen</Text>
+            <Text style={styles.text1}>{t('tabs.myWorks')}</Text>
             <Text style={styles.text2}>Home Screen</Text>
             {/* <Link screen="Details">Go to Details</Link> */}
             <Button title={'details'} onPress={() => {

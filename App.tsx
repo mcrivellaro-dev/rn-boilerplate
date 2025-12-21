@@ -10,12 +10,12 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
-import { AppRootStack, RootStack } from './src/routing/routing-stack';
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { NavigationContainer } from '@react-navigation/native';
+import { AppRootStack } from './src/routing/routing-stack';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { HomeScreen } from './src/screens/home-screen';
-import { DetailsScreen } from './src/screens/details-screen';
+import i18nextConfig from './src/utils/translations/i18nextConfig';
+import { useEffect } from 'react';
+import i18next from 'i18next';
+import { useTranslation } from 'react-i18next';
 
 const Stack = createNativeStackNavigator();
 
@@ -44,7 +44,17 @@ const Stack = createNativeStackNavigator();
 // }
 
 function App() {
+  const init = async () => {
+    i18nextConfig.initalizeI18Next();
+  };
   const isDarkMode = useColorScheme() === 'dark';
+  const { i18n } = useTranslation();
+
+
+  useEffect(() => {
+    init();
+    i18n.changeLanguage('en');
+  }, []);
   // const insets = useSafeAreaInsets();
 
   return (

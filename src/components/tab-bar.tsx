@@ -2,6 +2,7 @@ import Ionicons from "@react-native-vector-icons/ionicons";
 import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import { PlatformPressable } from "@react-navigation/elements";
 import { useLinkBuilder, useTheme } from "@react-navigation/native";
+import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -10,6 +11,8 @@ export function AppTabBar({ state, descriptors, navigation }: BottomTabBarProps)
     const { colors } = useTheme();
     const { buildHref } = useLinkBuilder();
     const insets = useSafeAreaInsets();
+    const { t, i18n } = useTranslation();
+
 
     return (
         <View style={{ flexDirection: 'row', position: 'relative', backgroundColor: 'white' }}>
@@ -17,9 +20,9 @@ export function AppTabBar({ state, descriptors, navigation }: BottomTabBarProps)
                 const { options } = descriptors[route.key];
                 const isFocused = state.index === index;
                 let iconName: any = 'home';
-                console.log('rooute', route)
-                console.log('state', state)
-                console.log('descriptors', descriptors)
+                // console.log('rooute', route)
+                // console.log('state', state)
+                // console.log('descriptors', descriptors)
                 if (route.name === 'home') {
                     iconName = isFocused
                         ? 'home'
@@ -35,7 +38,8 @@ export function AppTabBar({ state, descriptors, navigation }: BottomTabBarProps)
                             ? options.title
                             : route.name;
 
-
+                console.log('label', label)
+                console.log('labelT', t('tabs.' + label))
                 const onPress = () => {
                     const event = navigation.emit({
                         type: 'tabPress',
@@ -89,7 +93,7 @@ export function AppTabBar({ state, descriptors, navigation }: BottomTabBarProps)
                             <Ionicons name={iconName} size={22} color={isFocused ? colors.primary : colors.text} />
                         </View>
                         <Text style={{ color: isFocused ? colors.primary : colors.text, height: 22 }}>
-                            {label}
+                            {t('tabs.' + label)}
                         </Text>
                     </PlatformPressable>
                 );
