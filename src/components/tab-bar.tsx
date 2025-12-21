@@ -27,7 +27,11 @@ export function AppTabBar({ state, descriptors, navigation }: BottomTabBarProps)
                     iconName = isFocused
                         ? 'home'
                         : 'home-outline';
-                } else if (route.name === 'details') {
+                } else if (route.name === 'profile') {
+                    iconName = isFocused ? 'body' : 'body-outline';
+                } else if (route.name === 'myWorks') {
+                    iconName = isFocused ? 'body' : 'body-outline';
+                } else if (route.name === 'messages') {
                     iconName = isFocused ? 'body' : 'body-outline';
                 }
 
@@ -38,8 +42,8 @@ export function AppTabBar({ state, descriptors, navigation }: BottomTabBarProps)
                             ? options.title
                             : route.name;
 
-                console.log('label', label)
-                console.log('labelT', t('tabs.' + label))
+                // console.log('label', label)
+                // console.log('labelT', t('tabs.' + label))
                 const onPress = () => {
                     const event = navigation.emit({
                         type: 'tabPress',
@@ -85,14 +89,14 @@ export function AppTabBar({ state, descriptors, navigation }: BottomTabBarProps)
                             borderBottomStartRadius: isFocused ? 8 : 0,
                             marginLeft: 12,
                             marginRight: 12,
-                            maxWidth: 62
+                            maxWidth: 58
                         }}>
 
                         </View>
                         <View style={{ paddingTop: 12, position: 'relative' }}>
-                            <Ionicons name={iconName} size={22} color={isFocused ? colors.primary : colors.text} />
+                            <Ionicons name={iconName} size={18} color={isFocused ? colors.primary : colors.text} />
                         </View>
-                        <Text style={{ color: isFocused ? colors.primary : colors.text, height: 22 }}>
+                        <Text style={{ color: isFocused ? colors.primary : colors.text, height: 22, fontSize: 12 }}>
                             {t('tabs.' + label)}
                         </Text>
                     </PlatformPressable>

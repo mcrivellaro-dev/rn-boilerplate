@@ -1,70 +1,35 @@
 import { createNativeStackNavigator, NativeStackNavigationOptions } from "@react-navigation/native-stack";
 import { HomeScreen } from "../screens/home-screen";
-import { DetailsScreen } from "../screens/details-screen";
-import { NavigationContainer, useLinkBuilder, useTheme } from "@react-navigation/native";
-import { StyleSheet, useWindowDimensions, View } from "react-native";
-import { BottomTabBarProps, BottomTabNavigationOptions, createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { NavigationContainer, useTheme } from "@react-navigation/native";
+import { StyleSheet } from "react-native";
+import { BottomTabNavigationOptions, createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Ionicons from "@react-native-vector-icons/ionicons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ProfileScreen } from "../screens/profile-screen";
 import { AppTabBar } from "../components/tab-bar";
 import { useTranslation } from 'react-i18next';
-
+import { WorksScreen } from "../screens/works-screen";
+import { MessagesScreen } from "../screens/messages-screen";
+import { NotificationsScreen } from "../screens/notifications-screen";
+import HomeHeader from "../components/home-header";
+// import { StackNavigationProp } from '@react-navigation/stack';
 
 // const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
 const tabScreenOptions: BottomTabNavigationOptions = {
     title: 'home',
-    headerTintColor: '#fff',
+    // headerTintColor: '#fff',
     headerTitleStyle: {
-        fontWeight: 'bold',
+        // fontWeight: 'bold',
         fontFamily: 'Roboto',
+    },
+    headerStyle: {
+        backgroundColor: 'white',
     },
 }
 
-const styles = StyleSheet.create({
-    containerStyle: {
-        flex: 1,
-        flexDirection: 'column',
-        justifyContent: 'flex-start',
-        alignItems: 'center',
-        padding: 0,
-        margin: 0,
-        backgroundColor: 'green'
-    },
-    upperBarStyle: {
-        flex: 1,
-        height: 6,
-        padding: 0,
-        margin: 0,
-        borderBottomEndRadius: 4,
-        borderBottomStartRadius: 4,
-    }
-})
+// type TabIconElementType = { iconName: any, size: number, color: string }
 
-type TabIconElementType = { iconName: any, size: number, color: string }
-
-// const TabIconElement = ({ iconName, size, color }: TabIconElementType) => {
-//     const { height, width, scale, fontScale } = useWindowDimensions();
-
-
-//     return (
-//         <View style={{
-//             ...styles.containerStyle,
-//             width: width / 2,
-//             height: '100%'
-//         }}>
-//             {/* <View style={{
-//                 ...styles.upperBarStyle,
-//                 width: width / 4,
-//                 backgroundColor: color,
-//             }} /> */}
-
-//             <Ionicons name={iconName} size={size} color={color} />
-//         </View>
-//     )
-// }
 
 type RouteType = { route: { name: string } }
 type TabBarIconType = { focused: boolean, color: string, size: number }
@@ -93,68 +58,97 @@ export function TabsStack() {
     return (
         <Tab.Navigator
             screenOptions={screenOptions}
-            tabBar={(props) => <AppTabBar {...props} />}
-        >
+            tabBar={(props) => <AppTabBar {...props} />}>
             <Tab.Screen
-                name="home"
+                name="home-tab"
                 component={HomeScreen}
                 options={{
-                    ...tabScreenOptions, headerStyle: {
-                        backgroundColor: colors.primary,
-                    },
+                    ...tabScreenOptions,
+                    headerTitle: () => <HomeHeader />,
                 }} />
             <Tab.Screen
-                name="details"
-                component={DetailsScreen}
+                name="works"
+                component={WorksScreen}
                 options={{
-                    ...tabScreenOptions, title: 'details', headerStyle: {
-                        backgroundColor: colors.primary,
-                    }
+                    ...tabScreenOptions, title: 'myWorks'
                 }} />
+            <Tab.Screen
+                name="messages"
+                component={MessagesScreen}
+                options={{
+                    ...tabScreenOptions, title: 'messages'
+                }} />
+
             <Tab.Screen
                 name="profile"
                 component={ProfileScreen}
                 options={{
-                    ...tabScreenOptions, title: 'profile', headerStyle: {
-                        backgroundColor: colors.primary,
-                    }
+                    ...tabScreenOptions, title: 'profile'
                 }} />
         </Tab.Navigator>
     );
 }
 
-// const rootStackScreenOptions: NativeStackNavigationOptions = { headerStyle: { backgroundColor: 'tomato' } }
-// const stackScreenOptions: NativeStackNavigationOptions = {
-//     title: 'My home',
-//     headerStyle: {
-//         backgroundColor: '#f4511e',
-
-//     },
-//     headerTintColor: '#fff',
-//     headerTitleStyle: {
-//         fontWeight: 'bold',
-//         fontFamily: 'Roboto',
-//     },
-
-// }
-
-// export function RootStack() {
-//     return (
-//         <Stack.Navigator
-//             initialRouteName="Home"
-//             screenOptions={rootStackScreenOptions}>
-//             <Stack.Screen name="Home" component={HomeScreen} options={stackScreenOptions} />
-//             <Stack.Screen name="details" component={DetailsScreen} options={stackScreenOptions} />
-//             {/* <Stack.Screen name="details" component={DetailsScreen} options={{
-//                 headerTitle: () => <CustomHeader />,
-//             }} /> */}
-
-//         </Stack.Navigator>
-//     );
-// }
-
 export function AppRootStack() {
     return <NavigationContainer>
-        <TabsStack />
+        {/* <TabsStack /> */}
+        <RootStack />
     </NavigationContainer>
 }
+
+const rootStackScreenOptions: NativeStackNavigationOptions = { headerShown: true }
+const stackScreenOptions: NativeStackNavigationOptions = {
+    title: 'My home',
+    headerStyle: {
+        backgroundColor: '#f4511e',
+
+    },
+    headerTintColor: '#fff',
+    headerTitleStyle: {
+        fontWeight: 'bold',
+        fontFamily: 'Roboto',
+    },
+    headerShown: false
+
+}
+const notificationsScreenOptions: NativeStackNavigationOptions = {
+    title: 'Notifications',
+    headerStyle: {
+        backgroundColor: '#f4511e',
+
+    },
+    headerTintColor: '#fff',
+    headerTitleStyle: {
+        fontWeight: 'bold',
+        fontFamily: 'Roboto',
+    },
+    headerShown: true
+
+}
+
+const Stack = createNativeStackNavigator();
+
+export function RootStack() {
+    const { t, i18n } = useTranslation();
+
+    return (
+        <Stack.Navigator
+            initialRouteName="home"
+            screenOptions={rootStackScreenOptions}>
+            <Stack.Screen
+                name="home"
+                component={TabsStack}
+                options={stackScreenOptions} />
+            <Stack.Screen
+                name="notifications"
+                component={NotificationsScreen}
+                options={{ ...notificationsScreenOptions, title: t('notifications'), }} />
+            {/* <Stack.Screen name="details" component={DetailsScreen} options={{
+                headerTitle: () => <CustomHeader />,
+            }} /> */}
+
+        </Stack.Navigator>
+    );
+}
+
+

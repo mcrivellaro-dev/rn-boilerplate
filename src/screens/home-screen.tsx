@@ -2,7 +2,7 @@
 import { useNavigation } from '@react-navigation/native';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, Button } from 'react-native';
+import { View, Text, StyleSheet, Button, Image } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 
@@ -35,9 +35,10 @@ export function HomeScreen() {
             }}>Home Screen</Text>
             <Text style={styles.text1}>{t('tabs.myWorks')}</Text>
             <Text style={styles.text2}>Home Screen</Text>
+            {/* <Image source={require('../assets/react-icon.png')} />; */}
             {/* <Link screen="Details">Go to Details</Link> */}
-            <Button title={'details'} onPress={() => {
-                navigation.navigate('details', { name: 'Jane' })
+            <Button title={'profile'} onPress={() => {
+                navigation.navigate('profile', { name: 'Jane' })
             }}></Button>
         </View>
     );

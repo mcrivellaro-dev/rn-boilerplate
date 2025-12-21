@@ -17,12 +17,13 @@ const initalizeI18Next = () => {
     i18n.use(initReactI18next).init({
         debug: false,
         resources,
-        lng: LangCode.en,
-        fallbackLng: LangCode.en,
+        lng: LangCode.it,
+        fallbackLng: LangCode.it,
         compatibilityJSON: 'v4',
         interpolation: {
             escapeValue: false,
         },
+        react: { useSuspense: false },
     });
 };
 
