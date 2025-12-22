@@ -5,7 +5,7 @@
  * @format
  */
 
-import { StatusBar, StyleSheet, useColorScheme, View, Text } from 'react-native';
+import { StatusBar, StyleSheet, useColorScheme, View, Text, AppRegistry } from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
@@ -16,6 +16,8 @@ import i18nextConfig from './src/utils/translations/i18nextConfig';
 import { useEffect } from 'react';
 import i18next from 'i18next';
 import { I18nextProvider, initReactI18next, useTranslation } from 'react-i18next';
+import { Provider } from 'react-redux';
+import { store } from './src/store'
 
 function App() {
   const initTranslations = async () => {
@@ -28,11 +30,14 @@ function App() {
   }, []);
 
   return (
-    <SafeAreaProvider style={styles.container}>
-      <StatusBar barStyle={isDarkMode ? 'dark-content' : 'dark-content'} />
+    <Provider store={store}>
+      <SafeAreaProvider style={styles.container}>
+        <StatusBar barStyle={isDarkMode ? 'dark-content' : 'dark-content'} />
 
-      <AppRootStack />
-    </SafeAreaProvider>
+        <AppRootStack />
+      </SafeAreaProvider>
+    </Provider>
+
   );
 }
 

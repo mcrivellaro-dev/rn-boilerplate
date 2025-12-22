@@ -25,7 +25,15 @@ const tabScreenOptions: BottomTabNavigationOptions = {
     },
     headerStyle: {
         backgroundColor: 'white',
+        elevation: 0,
+        shadowOpacity: 0
     },
+    headerBackgroundContainerStyle: {
+        // marginLeft: 0,
+        // marginRight: 0,
+        // paddingLeft: 0,
+        // maxWidth: '100%'
+    }
 }
 
 // type TabIconElementType = { iconName: any, size: number, color: string }
@@ -50,6 +58,7 @@ const screenOptions = ({ route }: RouteType) => ({
     },
     tabBarActiveTintColor: 'tomato',
     tabBarInactiveTintColor: 'gray',
+
 })
 
 export function TabsStack() {
@@ -65,6 +74,13 @@ export function TabsStack() {
                 options={{
                     ...tabScreenOptions,
                     headerTitle: () => <HomeHeader />,
+                    headerBackgroundContainerStyle: {
+                        // marginLeft: 0,
+                        // marginRight: 0,
+                        // paddingLeft: 0,
+                        // maxWidth: '100%'
+
+                    }
                 }} />
             <Tab.Screen
                 name="works"

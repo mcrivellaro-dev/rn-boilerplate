@@ -1,8 +1,7 @@
-import Ionicons from "@react-native-vector-icons/ionicons";
 import { useNavigation, useTheme } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Image, StyleSheet, TouchableOpacity, useWindowDimensions, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Ionicons from "@react-native-vector-icons/ionicons";
 
 export default function HomeHeader() {
     const { colors } = useTheme();
@@ -10,7 +9,12 @@ export default function HomeHeader() {
     const navigation = useNavigation<NativeStackNavigationProp<any>>();
 
     return (
-        <View style={{ ...styles.headerContainer, width: width - 32, }}>
+        <View style={{
+            ...styles.headerContainer,
+            width: width - 32,
+            elevation: 0, // remove shadow on Android
+            shadowOpacity: 0, // remove shadow on iOS
+        }}>
             <View style={styles.logoContainer}>
                 <Image
                     source={require('../assets/react-icon.png')}
