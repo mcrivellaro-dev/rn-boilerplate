@@ -19,7 +19,11 @@ export function HomeScreen() {
     const { height, width, scale, fontScale } = useWindowDimensions();
     const count = useAppSelector(state => state.counter.value)
     const dispatch = useAppDispatch()
-    const placeholderValue = "Padova, Veneto Veneto"
+    const placeholderValue = "Padova, Veneto Veneto" // TODO
+
+    const getPlaceholderValue = () => {
+        return placeholderValue.length >= 12 ? placeholderValue.slice(0, 12) + "..." : placeholderValue
+    }
 
 
     useEffect(() => {
@@ -28,78 +32,39 @@ export function HomeScreen() {
 
 
     return (
-        <View style={{
-            flex: 1,
-            flexDirection: 'column',
-            justifyContent: 'flex-start',
-            alignItems: 'center',
-            paddingTop: 8,
-            paddingBottom: insets.bottom,
-            // paddingLeft: insets.left,
-            // paddingRight: insets.right,
-            backgroundColor: 'white',
-            marginTop: 0
+        <View style={{ ...styles.pageContainer, paddingBottom: insets.bottom }}>
+            <View style={styles.inputsContainer}>
+                <View style={styles.inputsWrapper}>
+                    <TouchableOpacity
+                        activeOpacity={1}
+                        onPress={() => { navigation.navigate('search') }}
+                        style={{ ...styles.leftInput, maxWidth: (width), }}>
+                        <View style={styles.inputButton}>
+                            <Ionicons name={'search-outline'} size={18} />
+                            <TextInput
+                                placeholder="Cerca"
+                                placeholderTextColor={colors.text}
+                                editable={false}
+                                selectTextOnFocus={false}
+                                style={{ color: colors.text }}
+                            />
+                        </View>
 
-        }}>
-            <View style={{
-                display: 'flex',
-                flexDirection: 'row',
-                width,
-                justifyContent: 'center',
-                paddingLeft: 22,
-                paddingRight: 22
-            }}>
-                <TouchableOpacity
-                    onPress={() => {
-                        console.log('ON PRESS')
-                    }}
-                    style={{
-                        width: '100%',
-                        display: 'flex',
-                        flexDirection: 'row',
-                        borderWidth: 1,
-                        borderTopLeftRadius: 10,
-                        borderBottomLeftRadius: 10,
-                        borderColor: 'grey',
-                        alignItems: 'center',
-                        paddingLeft: 8,
-                        maxWidth: (width / 2) - 22,
-                    }}>
-                    <Ionicons name={'search-outline'} size={18} />
-                    <TextInput
-                        placeholder="Cerca"
-                        style={{ color: colors.text }}
-                        placeholderTextColor={colors.text}
+                        <View style={styles.lineWrapper}>
+                            <View style={styles.line}></View>
+                        </View>
 
-                        editable={false}
-                        selectTextOnFocus={false}
-                    />
-
-                </TouchableOpacity>
-                <View style={{
-                    width: '100%',
-                    display: 'flex',
-                    flexDirection: 'row',
-                    borderWidth: 1,
-                    borderTopRightRadius: 10,
-                    borderBottomRightRadius: 10,
-                    borderLeftWidth: 0,
-                    borderColor: 'grey',
-                    alignItems: 'center',
-                    paddingLeft: 12,
-                    maxWidth: (width / 2 - 22)
-                }}>
-                    <Ionicons name={'search-outline'} size={18} />
-
-                    <TextInput
-                        numberOfLines={1}
-                        placeholder={placeholderValue.length >= 10 ? placeholderValue.slice(0, 10) + "..." : placeholderValue}
-                        style={{
-                            color: colors.text,
-                            overflow: 'hidden'
-                        }}
-                        placeholderTextColor={colors.text}
-                    />
+                        <View style={styles.inputButton}>
+                            <Ionicons name={'search-outline'} size={18} style={{ paddingLeft: 6 }} />
+                            <TextInput
+                                numberOfLines={1}
+                                placeholder={getPlaceholderValue()}
+                                placeholderTextColor={colors.text}
+                                editable={false}
+                                style={{ color: colors.text }}
+                            />
+                        </View>
+                    </TouchableOpacity>
                 </View>
             </View>
 
@@ -136,4 +101,60 @@ const styles = StyleSheet.create({
         fontFamily: 'Roboto',
         fontSize: 32
     },
+    line: {
+        width: 1,
+        backgroundColor: 'grey',
+        height: 22
+    },
+    lineWrapper: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingTop: 2
+    },
+    pageContainer: {
+        flex: 1,
+        flexDirection: 'column',
+        justifyContent: 'flex-start',
+        alignItems: 'center',
+        paddingTop: 8,
+        backgroundColor: 'white',
+        marginTop: 0,
+    },
+    inputsContainer: {
+        display: 'flex',
+        flexDirection: 'row',
+        justifyContent: 'center',
+        paddingLeft: 22,
+        paddingRight: 22,
+        backgroundColor: 'white',
+    },
+    inputsWrapper: {
+        display: 'flex',
+        flexDirection: 'row',
+        width: '100%',
+        elevation: 6,
+        backgroundColor: 'white',
+        borderRadius: 10
+    },
+    inputButton: {
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'center',
+        width: '50%',
+    },
+    leftInput: {
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        borderWidth: 1,
+        borderRadius: 10,
+        borderBottomLeftRadius: 10,
+        borderRightWidth: 1,
+        borderColor: 'grey',
+        alignItems: 'center',
+        paddingLeft: 8,
+        paddingRight: 8,
+    }
 });
