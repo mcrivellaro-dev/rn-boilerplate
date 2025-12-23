@@ -18,6 +18,8 @@ import i18next from 'i18next';
 import { I18nextProvider, initReactI18next, useTranslation } from 'react-i18next';
 import { Provider } from 'react-redux';
 import { store } from './src/store'
+import SplashScreen from 'react-native-splash-screen';
+
 
 function App() {
   const initTranslations = async () => {
@@ -26,6 +28,7 @@ function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   useEffect(() => {
+    SplashScreen.hide();
     initTranslations();
   }, []);
 
