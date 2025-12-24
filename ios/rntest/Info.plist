@@ -51,6 +51,8 @@
 	<false/>
 	<key>UIAppFonts</key>
 	<array>
+		<string>NotoSans-Italic.ttf</string>
+		<string>NotoSans.ttf</string>
 		<string>Roboto-Italic.ttf</string>
 		<string>Roboto.ttf</string>
 	</array>

@@ -34,7 +34,7 @@ function App() {
 
   return (
     <Provider store={store}>
-      <SafeAreaProvider style={styles.container}>
+      <SafeAreaProvider>
         <StatusBar barStyle={isDarkMode ? 'dark-content' : 'dark-content'} />
 
         <AppRootStack />
@@ -57,15 +57,5 @@ function App() {
 //     </View>
 //   );
 // }
-
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#00ffff",
-    fontFamily: 'Roboto',
-    fontSize: 24,
-  },
-});
 
 export default App;

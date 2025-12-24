@@ -5,5 +5,9 @@
         "myWorks": "I miei lavori",
         "messages": "Messaggi"
     },
-    "notifications": "Notifiche"
+    "notifications": "Notifiche",
+    "homescreen": {
+        "title": "Annunci adatti a te",
+        "subTitle": "Annunci basati sulla tua attività su Indeed"
+    }
 }

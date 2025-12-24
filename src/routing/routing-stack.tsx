@@ -12,6 +12,7 @@ import { MessagesScreen } from "../screens/messages-screen";
 import { NotificationsScreen } from "../screens/notifications-screen";
 import HomeHeader from "../components/home-header";
 import { SearchScreen } from "../screens/search-screen";
+import { HomeCardDetailsScreen } from "../screens/home-card-details";
 // import { StackNavigationProp } from '@react-navigation/stack';
 
 // const Stack = createNativeStackNavigator();
@@ -174,6 +175,15 @@ export function RootStack() {
                         presentation: 'modal',
                         animation: 'slide_from_bottom',
                         headerShown: false,
+                        gestureEnabled: true
+                    }} />
+                <Stack.Screen
+                    name="cardDetails"
+                    component={HomeCardDetailsScreen}
+                    options={{
+                        presentation: 'modal',
+                        animation: 'slide_from_bottom',
+                        headerShown: true,
                         gestureEnabled: true
                     }} />
             </Stack.Group>

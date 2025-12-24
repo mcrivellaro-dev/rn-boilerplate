@@ -2,6 +2,14 @@
   "migIndex": 1,
   "data": [
     {
+      "path": "assets/fonts/NotoSans-Italic.ttf",
+      "sha1": "60e9c5ae94bf196a9232512aafc2685c8ce80e40"
+    },
+    {
+      "path": "assets/fonts/NotoSans.ttf",
+      "sha1": "74b81677712cf4cae2f58c96229889f607de1dd4"
+    },
+    {
       "path": "assets/fonts/Roboto-Italic.ttf",
       "sha1": "eb51d6042f676b736a552744a77dc352d92a08e1"
     },

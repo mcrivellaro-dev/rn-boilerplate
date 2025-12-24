@@ -3,11 +3,12 @@ import Ionicons from '@react-native-vector-icons/ionicons';
 import { useNavigation, useTheme } from '@react-navigation/native';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, Text, StyleSheet, Button, Image, TextInput, useWindowDimensions, Platform, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, Button, Image, TextInput, useWindowDimensions, Platform, TouchableOpacity, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { decrement, increment } from '../features/counter/counterSlice'
 import { useDispatch, useSelector } from 'react-redux';
 import { useAppDispatch, useAppSelector } from '../hooks';
+import HomeCard from '../components/home-card';
 
 
 
@@ -33,45 +34,63 @@ export function HomeScreen() {
 
     return (
         <View style={{ ...styles.pageContainer, paddingBottom: insets.bottom }}>
-            <View style={styles.inputsContainer}>
-                <View style={styles.inputsWrapper}>
-                    <TouchableOpacity
-                        activeOpacity={1}
-                        onPress={() => { navigation.navigate('search') }}
-                        style={{ ...styles.leftInput, maxWidth: (width), }}>
-                        <View style={styles.inputButton}>
-                            <Ionicons name={'search-outline'} size={18} />
-                            <TextInput
-                                placeholder="Cerca"
-                                placeholderTextColor={colors.text}
-                                editable={false}
-                                selectTextOnFocus={false}
-                                style={{ color: colors.text }}
-                            />
-                        </View>
+            <ScrollView>
+                <View style={styles.inputsContainer}>
+                    <View style={styles.inputsWrapper}>
+                        <TouchableOpacity
+                            activeOpacity={1}
+                            onPress={() => { navigation.navigate('search') }}
+                            style={{ ...styles.leftInput, maxWidth: (width), }}>
+                            <View style={styles.inputButton}>
+                                <Ionicons name={'search-outline'} size={18} />
+                                <TextInput
+                                    placeholder="Cerca"
+                                    placeholderTextColor={colors.text}
+                                    editable={false}
+                                    selectTextOnFocus={false}
+                                    style={{ color: colors.text }}
+                                />
+                            </View>
 
-                        <View style={styles.lineWrapper}>
-                            <View style={styles.line}></View>
-                        </View>
+                            <View style={styles.lineWrapper}>
+                                <View style={styles.line}></View>
+                            </View>
 
-                        <View style={styles.inputButton}>
-                            <Ionicons name={'search-outline'} size={18} style={{ paddingLeft: 6 }} />
-                            <TextInput
-                                numberOfLines={1}
-                                placeholder={getPlaceholderValue()}
-                                placeholderTextColor={colors.text}
-                                editable={false}
-                                style={{ color: colors.text }}
-                            />
-                        </View>
-                    </TouchableOpacity>
+                            <View style={styles.inputButton}>
+                                <Ionicons name={'search-outline'} size={18} style={{ paddingLeft: 6 }} />
+                                <TextInput
+                                    numberOfLines={1}
+                                    placeholder={getPlaceholderValue()}
+                                    placeholderTextColor={colors.text}
+                                    editable={false}
+                                    style={{ color: colors.text }}
+                                />
+                            </View>
+                        </TouchableOpacity>
+                    </View>
                 </View>
-            </View>
 
-            <Text style={{
-                fontFamily: 'Roboto',
-                fontSize: 24,
-            }}>Home Screen</Text>
+
+                <View style={styles.contentContainer}>
+                    <Text style={styles.contentTitle}>{t('homescreen.title')}</Text>
+                    <Text style={styles.contentSubtitle}>{t('homescreen.subTitle')}</Text>
+
+                    <HomeCard />
+                    <HomeCard />
+                    <HomeCard />
+                    <HomeCard />
+                    <HomeCard />
+                    <HomeCard />
+                    <HomeCard />
+                    <HomeCard />
+                    <HomeCard />
+
+                </View>
+
+            </ScrollView>
+
+
+
             {/* <Text style={styles.text1}>{t('tabs.myWorks')}</Text>
             <Text style={styles.text2}>Count: {count}</Text> */}
             {/* <Image source={require('../assets/react-icon.png')} />; */}
@@ -89,17 +108,25 @@ export function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-    text1: {
+    contentContainer: {
+        justifyContent: 'flex-start',
+        width: '100%',
+        paddingTop: 12,
+        paddingLeft: 22,
+        paddingRight: 22
+    },
+    contentTitle: {
         fontFamily: 'Roboto',
         fontSize: 24,
+        fontWeight: '600',
+        alignItems: 'flex-start',
+        lineHeight: 46
     },
-    text2: {
-        fontFamily: 'Roboto-Italic',
-        fontSize: 32,
-    },
-    text3: {
+    contentSubtitle: {
         fontFamily: 'Roboto',
-        fontSize: 32
+        fontWeight: '400',
+        fontSize: 16,
+        alignItems: 'flex-start'
     },
     line: {
         width: 1,
@@ -128,6 +155,7 @@ const styles = StyleSheet.create({
         paddingLeft: 22,
         paddingRight: 22,
         backgroundColor: 'white',
+        marginBottom: 12
     },
     inputsWrapper: {
         display: 'flex',
