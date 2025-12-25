@@ -3,9 +3,26 @@ import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-export default function HomeCard() {
-    const navigation = useNavigation<NativeStackNavigationProp<any>>();
+interface Work {
+    title: string,
+    companyName: string,
+    companyAddress: string,
+    ral: string,
+    skills: Skill[]
+}
 
+interface Skill {
+    skillTitle: string,
+    skillOwned: boolean
+}
+
+export type Props = {
+    work: Work;
+};
+
+export default function HomeCard(props: Props) {
+    const navigation = useNavigation<NativeStackNavigationProp<any>>()
+    const { work } = props
     return (
         <TouchableOpacity style={{
             marginTop: 8,
@@ -23,26 +40,32 @@ export default function HomeCard() {
                 <View style={{
                     width: '90%',
                 }}>
-                    <Text style={styles.cardTitle}>Titolo annuncio</Text>
-                    <Text style={styles.cardCompanyName}>Azienda srl</Text>
-                    <Text style={styles.cardCompanyAddress}>35100 Padova PD</Text>
+                    <Text style={styles.cardTitle}>{work.title}</Text>
+                    <Text style={styles.cardCompanyName}>{work.companyName}</Text>
+                    <Text style={styles.cardCompanyAddress}>{work.companyAddress}</Text>
                     {/* <Text style={styles.cardRAL}>20.000 - 40.000 all'anno</Text> */}
                     <View style={styles.cardRALContainer}>
-                        <Text style={styles.cardRAL}>20.000 - 40.000 all'anno</Text>
+                        <Text style={styles.cardRAL}>{work.ral}</Text>
                     </View>
                     <View style={{
+                        flexWrap: 'wrap',
                         flexDirection: 'row',
-                        gap: 10
-                    }}>
-                        <View style={styles.cardCompetenceContainer}>
-                            <Text style={styles.cardCompetence}>Tempo pieno</Text>
-                        </View>
-                        <View style={styles.cardCompetenceContainer}>
-                            <Text style={styles.cardCompetence}>Weekend</Text>
-                        </View>
-                    </View>
+                        gap: 6,
 
-                    {/* <Chip onPress={() => console.log('Pressed')}>Example Chip</Chip> */}
+                    }}>
+                        {
+                            work.skills.map((skill, index) => {
+                                return (
+                                    <View style={styles.cardCompetenceContainer} key={index}>
+                                        {
+                                            skill.skillOwned && <Ionicons name={'checkmark'} size={18} />
+                                        }
+                                        <Text style={styles.cardCompetenceTime}>{skill.skillTitle}</Text>
+                                    </View>
+                                )
+                            })
+                        }
+                    </View>
                 </View>
                 <View style={{
                     width: '10%',
@@ -82,17 +105,28 @@ const styles = StyleSheet.create({
         fontWeight: '500',
         fontSize: 12,
         lineHeight: 12
-        // backgroundColor: 'red'
     },
     cardCompetence: {
         fontWeight: '500',
         fontSize: 12,
         lineHeight: 12
-        // backgroundColor: 'red'
+    },
+    cardCompetenceTime: {
+        fontWeight: '500',
+        fontSize: 12,
+        lineHeight: 12
     },
     cardCompetenceContainer: {
         display: 'flex',
         backgroundColor: '#e4f7e6',
+        alignSelf: 'flex-start',
+        padding: 8,
+        borderRadius: 6,
+        flexDirection: 'row'
+    },
+    cardSkillContainer: {
+        display: 'flex',
+        backgroundColor: '#f8dcf3ff',
         alignSelf: 'flex-start',
         padding: 8,
         borderRadius: 6,

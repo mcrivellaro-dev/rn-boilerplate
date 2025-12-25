@@ -36,7 +36,6 @@ function App() {
     <Provider store={store}>
       <SafeAreaProvider>
         <StatusBar barStyle={isDarkMode ? 'dark-content' : 'dark-content'} />
-
         <AppRootStack />
       </SafeAreaProvider>
     </Provider>

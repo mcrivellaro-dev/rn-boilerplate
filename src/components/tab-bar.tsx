@@ -20,7 +20,7 @@ export function AppTabBar({ state, descriptors, navigation }: BottomTabBarProps)
                 const { options } = descriptors[route.key];
                 const isFocused = state.index === index;
                 let iconName: any = 'home';
-                // console.log('rooute', route)
+                console.log('rooute', route)
                 // console.log('state', state)
                 // console.log('descriptors', descriptors)
                 if (route.name === 'home') {
@@ -29,10 +29,10 @@ export function AppTabBar({ state, descriptors, navigation }: BottomTabBarProps)
                         : 'home-outline';
                 } else if (route.name === 'profile') {
                     iconName = isFocused ? 'body' : 'body-outline';
-                } else if (route.name === 'myWorks') {
-                    iconName = isFocused ? 'body' : 'body-outline';
+                } else if (route.name === 'works') {
+                    iconName = isFocused ? 'bookmark' : 'bookmark-outline';
                 } else if (route.name === 'messages') {
-                    iconName = isFocused ? 'body' : 'body-outline';
+                    iconName = isFocused ? 'chatbox-ellipses' : 'chatbox-ellipses-outline';
                 }
 
                 const label: any =

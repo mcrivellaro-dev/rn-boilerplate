@@ -1,7 +1,7 @@
 // import { Button } from '@react-navigation/elements';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { useNavigation, useTheme } from '@react-navigation/native';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, Text, StyleSheet, Button, Image, TextInput, useWindowDimensions, Platform, TouchableOpacity, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,6 +9,8 @@ import { decrement, increment } from '../features/counter/counterSlice'
 import { useDispatch, useSelector } from 'react-redux';
 import { useAppDispatch, useAppSelector } from '../hooks';
 import HomeCard from '../components/home-card';
+import { mokedWorks } from '../mocks/mocked-works';
+import { getWorks } from '../services/api';
 
 
 
@@ -21,14 +23,23 @@ export function HomeScreen() {
     const count = useAppSelector(state => state.counter.value)
     const dispatch = useAppDispatch()
     const placeholderValue = "Padova, Veneto Veneto" // TODO
+    const [worksList, setWorksList] = useState<any[]>([]);
 
     const getPlaceholderValue = () => {
         return placeholderValue.length >= 12 ? placeholderValue.slice(0, 12) + "..." : placeholderValue
     }
 
+    const fetchWorksList = async () => {
+        const response = await getWorks()
+        if (response) {
+            setWorksList(response)
+        }
+    }
 
     useEffect(() => {
         // i18n.changeLanguage('en');
+        // setWorksList([])
+        fetchWorksList();
     }, [])
 
 
@@ -75,15 +86,13 @@ export function HomeScreen() {
                     <Text style={styles.contentTitle}>{t('homescreen.title')}</Text>
                     <Text style={styles.contentSubtitle}>{t('homescreen.subTitle')}</Text>
 
-                    <HomeCard />
-                    <HomeCard />
-                    <HomeCard />
-                    <HomeCard />
-                    <HomeCard />
-                    <HomeCard />
-                    <HomeCard />
-                    <HomeCard />
-                    <HomeCard />
+                    {
+                        worksList.map((work, index) => {
+                            return (
+                                <HomeCard work={work} key={index} />
+                            )
+                        })
+                    }
 
                 </View>
 
@@ -186,3 +195,4 @@ const styles = StyleSheet.create({
         paddingRight: 8,
     }
 });
+
