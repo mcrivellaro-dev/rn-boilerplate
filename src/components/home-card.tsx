@@ -4,6 +4,8 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useState } from "react";
 import { Button, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
+const iconSize = 18
+
 interface Work {
     title: string,
     companyName: string,
@@ -33,39 +35,25 @@ export default function HomeCard(props: Props) {
     return (
         <>
             {
-                !hidden && <TouchableOpacity style={{ marginTop: 8 }}
+                !hidden && <TouchableOpacity style={styles.cardWrapper}
                     onPress={() => {
                         navigation.navigate('cardDetails')
                     }}>
-                    <View style={{
-                        flexDirection: 'row',
-                        borderWidth: 1,
-                        borderColor: 'grey',
-                        borderRadius: 12,
-                        padding: 8
-                    }}>
-                        <View style={{
-                            width: '90%',
-                        }}>
+                    <View style={styles.cardContainer}>
+                        <View style={styles.cardContentLeft}>
                             <Text style={styles.cardTitle}>{work.title}</Text>
                             <Text style={styles.cardCompanyName}>{work.companyName}</Text>
                             <Text style={styles.cardCompanyAddress}>{work.companyAddress}</Text>
-                            {/* <Text style={styles.cardRAL}>20.000 - 40.000 all'anno</Text> */}
                             <View style={styles.cardRALContainer}>
                                 <Text style={styles.cardRAL}>{work.ral}</Text>
                             </View>
-                            <View style={{
-                                flexWrap: 'wrap',
-                                flexDirection: 'row',
-                                gap: 6,
-
-                            }}>
+                            <View style={styles.skillsContainer}>
                                 {
                                     work.skills.map((skill, index) => {
                                         return (
                                             <View style={styles.cardCompetenceContainer} key={index}>
                                                 {
-                                                    skill.skillOwned && <Ionicons name={'checkmark'} size={18} />
+                                                    skill.skillOwned && <Ionicons name={'checkmark'} size={iconSize} />
                                                 }
                                                 <Text style={styles.cardCompetenceTime}>{skill.skillTitle}</Text>
                                             </View>
@@ -75,27 +63,15 @@ export default function HomeCard(props: Props) {
                             </View>
                             {work.easyCandidate && <TouchableOpacity
                                 onPress={() => { }}
-                                style={{
-                                    flexDirection: 'row',
-                                    alignItems: 'center',
-                                    gap: 6
-                                }}>
+                                style={styles.easyApplyWrapper}>
                                 <Ionicons size={13} name="send" color={colors.primary} />
-                                <Text style={{
-                                    fontSize: 13
-                                }}>Candidati facilmente</Text>
+                                <Text style={styles.easyApplyText}>Candidati facilmente</Text>
                             </TouchableOpacity>}
                         </View>
-                        <View style={{
-                            width: '10%',
-                            alignItems: 'center'
-                        }}>
+                        <View style={styles.cardContentRight}>
                             <TouchableOpacity
                                 onPress={() => setFavourite(!favourite)}
-                                style={{
-                                    marginBottom: 22,
-                                    paddingTop: 6
-                                }}>
+                                style={styles.setFavouriteButton}>
 
                                 {favourite && <Ionicons name={'bookmark'} size={22} />}
                                 {!favourite && <Ionicons name={'bookmark-outline'} size={22} />}
@@ -111,33 +87,21 @@ export default function HomeCard(props: Props) {
                 </TouchableOpacity>
             }
             {
-                hidden && <View style={{
-                    flexDirection: 'column',
-                    borderWidth: 1,
-                    borderColor: 'grey',
-                    borderRadius: 12,
-                    padding: 8,
-                    backgroundColor: '#ecf2ff',
-                    marginTop: 8
-                }}>
+                hidden && <View style={styles.hiddenCardContainer}>
                     <View style={{ flexDirection: 'row' }}>
-                        <View style={{ width: '10%', paddingTop: 8 }}>
-                            <Ionicons name={'remove-circle-outline'} size={18} />
+                        <View style={styles.hiddenCardContentLeft}>
+                            <Ionicons name={'remove-circle-outline'} size={iconSize} />
                         </View>
-                        <View style={{ width: '90%', gap: 8 }}>
+                        <View style={styles.hiddenCardContentRight}>
                             <Text style={styles.cardTitle}>Annuncio nascosto</Text>
                             <Text>Non ti mostreremo più questo annuncio</Text>
                             <TouchableOpacity onPress={() => {
                                 setHidden(false)
                             }}>
-                                <Text style={{
-                                    color: colors.primary
-                                }}>Annulla</Text>
+                                <Text style={stylesWithProps(colors.primary).hiddenCardButtontext}>Annulla</Text>
                             </TouchableOpacity>
                             <TouchableOpacity>
-                                <Text style={{
-                                    color: colors.primary
-                                }}>Aggiorna preferenze di lavoro</Text>
+                                <Text style={stylesWithProps(colors.primary).hiddenCardButtontext}>Aggiorna preferenze di lavoro</Text>
                             </TouchableOpacity>
                         </View>
                     </View>
@@ -147,7 +111,64 @@ export default function HomeCard(props: Props) {
     )
 }
 
+const stylesWithProps = (colors?: any) => StyleSheet.create({
+    hiddenCardButtontext: {
+        color: colors ? colors.primary : 'red'
+    }
+})
+
 const styles = StyleSheet.create({
+    setFavouriteButton: {
+        marginBottom: 22,
+        paddingTop: 6
+    },
+    easyApplyText: {
+        fontSize: 13
+    },
+    easyApplyWrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6
+    },
+    skillsContainer: {
+        flexWrap: 'wrap',
+        flexDirection: 'row',
+        gap: 6,
+    },
+    hiddenCardContentLeft: {
+        width: '10%',
+        paddingTop: 8
+    },
+    hiddenCardContentRight: {
+        width: '90%',
+        gap: 8
+    },
+    cardContentRight: {
+        width: '10%',
+        alignItems: 'center'
+    },
+    cardContentLeft: {
+        width: '90%',
+    },
+    cardWrapper: {
+        marginTop: 8
+    },
+    hiddenCardContainer: {
+        flexDirection: 'column',
+        borderWidth: 1,
+        borderColor: 'grey',
+        borderRadius: 12,
+        padding: 8,
+        backgroundColor: '#ecf2ff',
+        marginTop: 8
+    },
+    cardContainer: {
+        flexDirection: 'row',
+        borderWidth: 1,
+        borderColor: 'grey',
+        borderRadius: 12,
+        padding: 8
+    },
     cardTitle: {
         fontFamily: 'Roboto',
         fontSize: 20,
@@ -181,14 +202,8 @@ const styles = StyleSheet.create({
         alignSelf: 'flex-start',
         padding: 8,
         borderRadius: 6,
-        flexDirection: 'row'
-    },
-    cardSkillContainer: {
-        display: 'flex',
-        backgroundColor: '#f8dcf3ff',
-        alignSelf: 'flex-start',
-        padding: 8,
-        borderRadius: 6,
+        flexDirection: 'row',
+        height: 32
     },
     cardRALContainer: {
         display: 'flex',
