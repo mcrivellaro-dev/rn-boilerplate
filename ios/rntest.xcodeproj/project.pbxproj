@@ -11,10 +11,10 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		A436B8C4E48142D8AC75F925 /* NotoSans-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 557B26C945F848098628757D /* NotoSans-Italic.ttf */; };
-		2835FFD436D0401B97C4BF11 /* NotoSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0362D41AC9FE4144BA7D475E /* NotoSans.ttf */; };
-		F146CEB381E34BF598DFDCDC /* Roboto-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 51D955E722504F4D9A43E685 /* Roboto-Italic.ttf */; };
-		6719FAF0178842D9A2C9CBFD /* Roboto.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 47386B7AA0D1447F8ED3A13F /* Roboto.ttf */; };
+		1B8CC1D4120D4D4B98712C2B /* NotoSans-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 48196F422D0440869215FB83 /* NotoSans-Italic.ttf */; };
+		39EC594260724244B3383E6E /* NotoSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 66021637A623450DBF957573 /* NotoSans.ttf */; };
+		5BF03226753D49EDA145290D /* Roboto-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2FD6481539841E3BBE6B5EB /* Roboto-Italic.ttf */; };
+		2A1DAB7A60B24F68BF992ED6 /* Roboto.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 67525D02856A4114A5642BB5 /* Roboto.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,10 +28,10 @@
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = rntest/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = rntest/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		557B26C945F848098628757D /* NotoSans-Italic.ttf */ = {isa = PBXFileReference; name = "NotoSans-Italic.ttf"; path = "../assets/fonts/NotoSans-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		0362D41AC9FE4144BA7D475E /* NotoSans.ttf */ = {isa = PBXFileReference; name = "NotoSans.ttf"; path = "../assets/fonts/NotoSans.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		51D955E722504F4D9A43E685 /* Roboto-Italic.ttf */ = {isa = PBXFileReference; name = "Roboto-Italic.ttf"; path = "../assets/fonts/Roboto-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		47386B7AA0D1447F8ED3A13F /* Roboto.ttf */ = {isa = PBXFileReference; name = "Roboto.ttf"; path = "../assets/fonts/Roboto.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		48196F422D0440869215FB83 /* NotoSans-Italic.ttf */ = {isa = PBXFileReference; name = "NotoSans-Italic.ttf"; path = "../assets/fonts/NotoSans-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		66021637A623450DBF957573 /* NotoSans.ttf */ = {isa = PBXFileReference; name = "NotoSans.ttf"; path = "../assets/fonts/NotoSans.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		F2FD6481539841E3BBE6B5EB /* Roboto-Italic.ttf */ = {isa = PBXFileReference; name = "Roboto-Italic.ttf"; path = "../assets/fonts/Roboto-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		67525D02856A4114A5642BB5 /* Roboto.ttf */ = {isa = PBXFileReference; name = "Roboto.ttf"; path = "../assets/fonts/Roboto.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -109,10 +109,10 @@
 		8301B257D93F494B809515BC /* Resources */ = {
 			isa = "PBXGroup";
 			children = (
-				557B26C945F848098628757D /* NotoSans-Italic.ttf */,
-				0362D41AC9FE4144BA7D475E /* NotoSans.ttf */,
-				51D955E722504F4D9A43E685 /* Roboto-Italic.ttf */,
-				47386B7AA0D1447F8ED3A13F /* Roboto.ttf */,
+				48196F422D0440869215FB83 /* NotoSans-Italic.ttf */,
+				66021637A623450DBF957573 /* NotoSans.ttf */,
+				F2FD6481539841E3BBE6B5EB /* Roboto-Italic.ttf */,
+				67525D02856A4114A5642BB5 /* Roboto.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -180,10 +180,10 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
-				A436B8C4E48142D8AC75F925 /* NotoSans-Italic.ttf in Resources */,
-				2835FFD436D0401B97C4BF11 /* NotoSans.ttf in Resources */,
-				F146CEB381E34BF598DFDCDC /* Roboto-Italic.ttf in Resources */,
-				6719FAF0178842D9A2C9CBFD /* Roboto.ttf in Resources */,
+				1B8CC1D4120D4D4B98712C2B /* NotoSans-Italic.ttf in Resources */,
+				39EC594260724244B3383E6E /* NotoSans.ttf in Resources */,
+				5BF03226753D49EDA145290D /* Roboto-Italic.ttf in Resources */,
+				2A1DAB7A60B24F68BF992ED6 /* Roboto.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -5,25 +5,28 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View, Text, StyleSheet, Button, Image, TextInput, useWindowDimensions, Platform, TouchableOpacity, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { decrement, increment } from '../features/counter/counterSlice'
-import { useDispatch, useSelector } from 'react-redux';
-import { useAppDispatch, useAppSelector } from '../hooks';
+// import { decrement, increment } from '../features/counter/counterSlice'
+// import { useDispatch, useSelector } from 'react-redux';
+// import { useAppDispatch, useAppSelector } from '../hooks';
 import HomeCard from '../components/home-card';
 import { mokedWorks } from '../mocks/mocked-works';
 import { getWorks } from '../services/api';
-
-
+import { useAuth, useWorks, WorksProvider } from '../app-state-context';
+import { useAppDispatch, useAppSelector } from '../hooks';
 
 export function HomeScreen() {
+    const count = useAppSelector(state => state.counter.value)
+    const dispatch = useAppDispatch()
     const insets = useSafeAreaInsets();
     const navigation: any = useNavigation()
     const { t, i18n } = useTranslation();
     const { colors } = useTheme();
     const { height, width, scale, fontScale } = useWindowDimensions();
-    const count = useAppSelector(state => state.counter.value)
-    const dispatch = useAppDispatch()
     const placeholderValue = "Padova, Veneto Veneto" // TODO
     const [worksList, setWorksList] = useState<any[]>([]);
+
+    const { user, setUser } = useAuth();
+    const { works, setWorks } = useWorks();
 
     const getPlaceholderValue = () => {
         return placeholderValue.length >= 12 ? placeholderValue.slice(0, 12) + "..." : placeholderValue
@@ -33,6 +36,7 @@ export function HomeScreen() {
         const response = await getWorks()
         if (response) {
             setWorksList(response)
+            setWorks(response)
         }
     }
 
@@ -40,8 +44,13 @@ export function HomeScreen() {
         // i18n.changeLanguage('en');
         // setWorksList([])
         fetchWorksList();
+        setUser({ userId: 'crivetest' })
     }, [])
 
+    useEffect(() => {
+        console.log('USER', user)
+        console.log('WORKS', works)
+    }, [user, works])
 
     return (
         <View style={{ ...styles.pageContainer, paddingBottom: insets.bottom }}>

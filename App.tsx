@@ -19,6 +19,7 @@ import { I18nextProvider, initReactI18next, useTranslation } from 'react-i18next
 import { Provider } from 'react-redux';
 import { store } from './src/store'
 import SplashScreen from 'react-native-splash-screen';
+import { AuthProvider, WorksProvider } from './src/app-state-context';
 
 
 function App() {
@@ -34,10 +35,14 @@ function App() {
 
   return (
     <Provider store={store}>
-      <SafeAreaProvider>
-        <StatusBar barStyle={isDarkMode ? 'dark-content' : 'dark-content'} />
-        <AppRootStack />
-      </SafeAreaProvider>
+      <AuthProvider>
+        <WorksProvider>
+          < SafeAreaProvider >
+            <StatusBar barStyle={isDarkMode ? 'dark-content' : 'dark-content'} />
+            <AppRootStack />
+          </SafeAreaProvider >
+        </WorksProvider>
+      </AuthProvider>
     </Provider>
 
   );

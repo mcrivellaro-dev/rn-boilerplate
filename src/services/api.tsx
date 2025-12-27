@@ -5,7 +5,7 @@ export const getWorks = async () => {
         method: 'GET',
     })
     if (response) {
-        console.log(response.json())
+        // console.log(response.json())
         return mokedWorks
     }
 }

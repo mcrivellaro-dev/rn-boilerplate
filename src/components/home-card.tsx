@@ -1,13 +1,16 @@
 import Ionicons from "@react-native-vector-icons/ionicons";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useTheme } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { useState } from "react";
+import { Button, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 interface Work {
     title: string,
     companyName: string,
     companyAddress: string,
     ral: string,
+    easyCandidate?: boolean,
+    favourite: boolean,
     skills: Skill[]
 }
 
@@ -23,68 +26,124 @@ export type Props = {
 export default function HomeCard(props: Props) {
     const navigation = useNavigation<NativeStackNavigationProp<any>>()
     const { work } = props
+    const { colors } = useTheme()
+    const [favourite, setFavourite] = useState(false)
+    const [hidden, setHidden] = useState(false)
+
     return (
-        <TouchableOpacity style={{
-            marginTop: 8,
-        }}
-            onPress={() => {
-                navigation.navigate('cardDetails')
-            }}>
-            <View style={{
-                flexDirection: 'row',
-                borderWidth: 1,
-                borderColor: 'grey',
-                borderRadius: 12,
-                padding: 8
-            }}>
-                <View style={{
-                    width: '90%',
-                }}>
-                    <Text style={styles.cardTitle}>{work.title}</Text>
-                    <Text style={styles.cardCompanyName}>{work.companyName}</Text>
-                    <Text style={styles.cardCompanyAddress}>{work.companyAddress}</Text>
-                    {/* <Text style={styles.cardRAL}>20.000 - 40.000 all'anno</Text> */}
-                    <View style={styles.cardRALContainer}>
-                        <Text style={styles.cardRAL}>{work.ral}</Text>
-                    </View>
+        <>
+            {
+                !hidden && <TouchableOpacity style={{ marginTop: 8 }}
+                    onPress={() => {
+                        navigation.navigate('cardDetails')
+                    }}>
                     <View style={{
-                        flexWrap: 'wrap',
                         flexDirection: 'row',
-                        gap: 6,
-
+                        borderWidth: 1,
+                        borderColor: 'grey',
+                        borderRadius: 12,
+                        padding: 8
                     }}>
-                        {
-                            work.skills.map((skill, index) => {
-                                return (
-                                    <View style={styles.cardCompetenceContainer} key={index}>
-                                        {
-                                            skill.skillOwned && <Ionicons name={'checkmark'} size={18} />
-                                        }
-                                        <Text style={styles.cardCompetenceTime}>{skill.skillTitle}</Text>
-                                    </View>
-                                )
-                            })
-                        }
+                        <View style={{
+                            width: '90%',
+                        }}>
+                            <Text style={styles.cardTitle}>{work.title}</Text>
+                            <Text style={styles.cardCompanyName}>{work.companyName}</Text>
+                            <Text style={styles.cardCompanyAddress}>{work.companyAddress}</Text>
+                            {/* <Text style={styles.cardRAL}>20.000 - 40.000 all'anno</Text> */}
+                            <View style={styles.cardRALContainer}>
+                                <Text style={styles.cardRAL}>{work.ral}</Text>
+                            </View>
+                            <View style={{
+                                flexWrap: 'wrap',
+                                flexDirection: 'row',
+                                gap: 6,
+
+                            }}>
+                                {
+                                    work.skills.map((skill, index) => {
+                                        return (
+                                            <View style={styles.cardCompetenceContainer} key={index}>
+                                                {
+                                                    skill.skillOwned && <Ionicons name={'checkmark'} size={18} />
+                                                }
+                                                <Text style={styles.cardCompetenceTime}>{skill.skillTitle}</Text>
+                                            </View>
+                                        )
+                                    })
+                                }
+                            </View>
+                            {work.easyCandidate && <TouchableOpacity
+                                onPress={() => { }}
+                                style={{
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    gap: 6
+                                }}>
+                                <Ionicons size={13} name="send" color={colors.primary} />
+                                <Text style={{
+                                    fontSize: 13
+                                }}>Candidati facilmente</Text>
+                            </TouchableOpacity>}
+                        </View>
+                        <View style={{
+                            width: '10%',
+                            alignItems: 'center'
+                        }}>
+                            <TouchableOpacity
+                                onPress={() => setFavourite(!favourite)}
+                                style={{
+                                    marginBottom: 22,
+                                    paddingTop: 6
+                                }}>
+
+                                {favourite && <Ionicons name={'bookmark'} size={22} />}
+                                {!favourite && <Ionicons name={'bookmark-outline'} size={22} />}
+                            </TouchableOpacity>
+                            <TouchableOpacity>
+                                <Ionicons
+                                    onPress={() => { setHidden(true) }}
+                                    name={'remove-circle-outline'}
+                                    size={22} />
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </TouchableOpacity>
+            }
+            {
+                hidden && <View style={{
+                    flexDirection: 'column',
+                    borderWidth: 1,
+                    borderColor: 'grey',
+                    borderRadius: 12,
+                    padding: 8,
+                    backgroundColor: '#ecf2ff',
+                    marginTop: 8
+                }}>
+                    <View style={{ flexDirection: 'row' }}>
+                        <View style={{ width: '10%', paddingTop: 8 }}>
+                            <Ionicons name={'remove-circle-outline'} size={18} />
+                        </View>
+                        <View style={{ width: '90%', gap: 8 }}>
+                            <Text style={styles.cardTitle}>Annuncio nascosto</Text>
+                            <Text>Non ti mostreremo più questo annuncio</Text>
+                            <TouchableOpacity onPress={() => {
+                                setHidden(false)
+                            }}>
+                                <Text style={{
+                                    color: colors.primary
+                                }}>Annulla</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity>
+                                <Text style={{
+                                    color: colors.primary
+                                }}>Aggiorna preferenze di lavoro</Text>
+                            </TouchableOpacity>
+                        </View>
                     </View>
                 </View>
-                <View style={{
-                    width: '10%',
-                    alignItems: 'center'
-                }}>
-                    <TouchableOpacity style={{
-                        marginBottom: 22,
-                        paddingTop: 6
-                    }}>
-
-                        <Ionicons name={'bookmark-outline'} size={18} />
-                    </TouchableOpacity>
-                    <TouchableOpacity>
-                        <Ionicons name={'remove-circle-outline'} size={18} />
-
-                    </TouchableOpacity>
-                </View>
-            </View>
-        </TouchableOpacity>
+            }
+        </>
     )
 }
 

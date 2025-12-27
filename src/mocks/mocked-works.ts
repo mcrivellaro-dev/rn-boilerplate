@@ -4,6 +4,7 @@ export const mokedWorks = [
         companyName: 'Azienza srl',
         companyAddress: '35100 Padova PD',
         ral: '20.000 - 40.000 all\'anno',
+        easyCandidate: true,
         skills: [
             {
                 skillTitle: 'Tempo pieno',
