@@ -5,6 +5,7 @@ export const mokedWorks = [
         companyAddress: '35100 Padova PD',
         ral: '20.000 - 40.000 all\'anno',
         easyCandidate: true,
+        favourite: true,
         skills: [
             {
                 skillTitle: 'Tempo pieno',

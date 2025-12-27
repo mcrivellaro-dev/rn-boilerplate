@@ -12,7 +12,7 @@ interface Work {
     companyAddress: string,
     ral: string,
     easyCandidate?: boolean,
-    favourite: boolean,
+    favourite?: boolean,
     skills: Skill[]
 }
 
@@ -29,7 +29,7 @@ export default function HomeCard(props: Props) {
     const navigation = useNavigation<NativeStackNavigationProp<any>>()
     const { work } = props
     const { colors } = useTheme()
-    const [favourite, setFavourite] = useState(false)
+    const [favourite, setFavourite] = useState(work.favourite)
     const [hidden, setHidden] = useState(false)
 
     return (
@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
     cardTitle: {
         fontFamily: 'Roboto',
         fontSize: 20,
-        fontWeight: '600',
+        fontWeight: '700',
         marginBottom: 6
     },
     cardCompanyName: {

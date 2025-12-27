@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
     contentTitle: {
         fontFamily: 'Roboto',
         fontSize: 24,
-        fontWeight: '600',
+        fontWeight: '700',
         alignItems: 'flex-start',
         lineHeight: 46
     },
