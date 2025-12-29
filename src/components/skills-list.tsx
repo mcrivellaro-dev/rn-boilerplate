@@ -13,6 +13,7 @@ interface Props {
   setShowSkillPage?: any;
   setSelectedSkillIndex?: any;
   handleNewSkillValue?: Function;
+  setModalVisible?: Function;
 }
 
 export function SkillsList({
@@ -21,6 +22,7 @@ export function SkillsList({
   setShowSkillPage,
   setSelectedSkillIndex,
   handleNewSkillValue,
+  setModalVisible,
 }: Props) {
   return (
     <View style={styles.skillsContainer}>
@@ -34,6 +36,10 @@ export function SkillsList({
             ]}
             key={index}
             onPress={() => {
+              if (!isDetailScreen && setModalVisible) {
+                setModalVisible(true);
+                return;
+              }
               if (setShowSkillPage) {
                 setShowSkillPage(true);
                 setSelectedSkillIndex(index);

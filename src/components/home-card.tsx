@@ -73,6 +73,7 @@ export default function HomeCard({
               <SkillsList
                 skills={work.skills}
                 isDetailScreen={false}
+                setModalVisible={setModalVisible}
               />
               {/* <View style={styles.skillsContainer}>
               </View> */}
