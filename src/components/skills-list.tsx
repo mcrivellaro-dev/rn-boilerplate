@@ -11,12 +11,16 @@ interface Props {
   skills: Skill[];
   isDetailScreen: boolean;
   setShowSkillPage?: any;
+  setSelectedSkillIndex?: any;
+  handleNewSkillValue?: Function;
 }
 
 export function SkillsList({
   skills,
   isDetailScreen,
   setShowSkillPage,
+  setSelectedSkillIndex,
+  handleNewSkillValue,
 }: Props) {
   return (
     <View style={styles.skillsContainer}>
@@ -32,6 +36,7 @@ export function SkillsList({
             onPress={() => {
               if (setShowSkillPage) {
                 setShowSkillPage(true);
+                setSelectedSkillIndex(index);
               }
             }}
           >

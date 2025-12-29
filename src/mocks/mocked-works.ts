@@ -1,5 +1,6 @@
 export const mokedWorks = [
     {
+        id: 0,
         title: 'Titolo annuncio',
         companyName: 'Azienza srl',
         companyAddress: '35100 Padova PD',
@@ -34,6 +35,7 @@ export const mokedWorks = [
         ]
     },
     {
+        id: 1,
         title: 'Titolo annuncio',
         companyName: 'Azienza srl',
         companyAddress: '35100 Padova PD',
@@ -66,6 +68,7 @@ export const mokedWorks = [
         ]
     },
     {
+        id: 2,
         title: 'Titolo annuncio',
         companyName: 'Azienza srl',
         companyAddress: '35100 Padova PD',

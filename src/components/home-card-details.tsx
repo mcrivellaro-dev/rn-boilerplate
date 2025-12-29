@@ -9,36 +9,59 @@ import {
   View,
 } from 'react-native';
 import { SkillsList } from './skills-list';
-import { useState } from 'react';
+import { useReducer, useState } from 'react';
+import { SetSkillPage } from './set-skill-page';
 
-export function HomeCardDetailsModal(props: any) {
-  const { modalVisible, setModalVisible, selectedWork = undefined } = props;
+function skillsReducer(state, action) {}
+
+export function HomeCardDetailsModal({
+  modalVisible,
+  setModalVisible,
+  selectedWork = undefined,
+  selectedSkillIndex,
+  setSelectedSkillIndex,
+  handleNewSkillValue,
+}: any) {
   const [showSkillPage, setShowSkillPage] = useState(false);
-  console.log('SELECTED WORK IN MODAL', selectedWork);
+  // const [selectedSkillIndex, setSelectedSkillIndex] = useState(-1);
+  // const [skills, dispatch] = useReducer(
+  //   skillsReducer,
+  //   selectedWork ? selectedWork.skills : [],
+  // );
+
+  const handleSkill = (skillOwned: boolean) => {
+    // console.log('SKILL OWNED', skillOwned);
+    // // dispatch({ type: 'incremented_age' });
+    // // dispatch({ type: 'EDIT_SKILL', action})
+    // console.log('SEL WORK: ', selectedWork);
+    // console.log('SEL SKILL INDEX: ', selectedSkillIndex);
+    // setShowSkillPage(false);
+    handleNewSkillValue(skillOwned);
+  };
+
   return (
     <Modal
       animationType="slide"
       transparent={false}
       visible={modalVisible}
       onRequestClose={() => {
+        setShowSkillPage(false);
         setModalVisible(!modalVisible);
       }}
     >
       {showSkillPage && (
-        <View>
-          <Text>SELECT</Text>
-          <Button
-            onPress={() => {
-              setShowSkillPage(false);
-            }}
-            title={'close'}
-          ></Button>
-        </View>
+        <SetSkillPage
+          setModalVisible={setModalVisible}
+          selectedWork={selectedWork}
+          setShowSkillPage={setShowSkillPage}
+          selectedSkillIndex={selectedSkillIndex}
+          handleSkill={handleSkill}
+        />
       )}
       {!showSkillPage && (
-        <View style={{ flexDirection: 'column' }}>
-          <View style={{ flexDirection: 'row', marginBottom: 22, padding: 16 }}>
-            <View style={{ width: '50%' }}>
+        <View style={styles.container}>
+          <View style={styles.headerContainer}>
+            <View style={styles.iconContainerLeft}>
               <Pressable onPress={() => setModalVisible(false)}>
                 <Ionicons
                   name={'chevron-back'}
@@ -46,15 +69,7 @@ export function HomeCardDetailsModal(props: any) {
                 />
               </Pressable>
             </View>
-            <View
-              style={{
-                width: '50%',
-                flexDirection: 'row',
-                alignItems: 'flex-end',
-                justifyContent: 'flex-end',
-                gap: 12,
-              }}
-            >
+            <View style={styles.iconContainerRight}>
               <Ionicons
                 name={'share-outline'}
                 size={22}
@@ -72,7 +87,7 @@ export function HomeCardDetailsModal(props: any) {
             <Text style={styles.contentSubtitle}>Azienda Srl</Text>
           </View>
           <View style={styles.contentWrapper}>
-            <View style={{ paddingHorizontal: 12 }}>
+            <View style={styles.contentWrapperContainer}>
               <Text style={styles.contentTitleJob}>Job details</Text>
               <View style={{ flexDirection: 'row', paddingBottom: 12 }}>
                 <View style={{ width: '10%' }}>
@@ -131,7 +146,7 @@ export function HomeCardDetailsModal(props: any) {
             >
               Corrispondenza tra il tuo profilo e le qualifiche per la posizione
             </Text>
-            <View style={{ paddingHorizontal: 12 }}>
+            <View style={styles.contentWrapperContainer}>
               <View style={{ flexDirection: 'row', paddingBottom: 12 }}>
                 <View style={{ width: '10%' }}>
                   <Ionicons
@@ -140,13 +155,13 @@ export function HomeCardDetailsModal(props: any) {
                   />
                 </View>
                 <View style={{ width: '90%' }}>
-                  <Text style={{ fontWeight: 'bold', marginBottom: 12 }}>
-                    Competenze
-                  </Text>
+                  <Text style={styles.skillsTitle}>Competenze</Text>
                   <SkillsList
                     skills={selectedWork.skills}
                     isDetailScreen
                     setShowSkillPage={setShowSkillPage}
+                    setSelectedSkillIndex={setSelectedSkillIndex}
+                    handleNewSkillValue={handleNewSkillValue}
                   />
                   {/* <Text>
                   Supporto allo sviluppo professionale, computer aziendale
@@ -166,15 +181,53 @@ export function HomeCardDetailsModal(props: any) {
 }
 
 const styles = StyleSheet.create({
+  container: { flexDirection: 'column' },
+  headerContainer: {
+    flexDirection: 'row',
+    marginBottom: 22,
+    padding: 16,
+  },
+  iconContainer: { width: '100%' },
+  iconContainerLeft: { width: '50%' },
+  iconContainerRight: {
+    width: '50%',
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'flex-end',
+    gap: 12,
+  },
   contentWrapper: {
     paddingBottom: 16,
     borderBottomWidth: 1,
     borderBottomColor: '#d2d2d2',
   },
+  contentWrapperContainer: {
+    paddingHorizontal: 12,
+  },
+  skillsTitle: {
+    fontWeight: 'bold',
+    marginBottom: 12,
+  },
   contentTitle: {
     fontFamily: 'Roboto',
     fontSize: 24,
     fontWeight: '700',
+    alignItems: 'flex-start',
+    lineHeight: 34,
+    paddingHorizontal: 16,
+  },
+  contentTitleSkill: {
+    fontFamily: 'Roboto',
+    fontSize: 24,
+    fontWeight: '500',
+    alignItems: 'flex-start',
+    lineHeight: 34,
+    paddingHorizontal: 16,
+  },
+  contentTitleSelectedSkill: {
+    fontFamily: 'Roboto',
+    fontSize: 24,
+    fontWeight: 'bold',
     alignItems: 'flex-start',
     lineHeight: 34,
     paddingHorizontal: 16,

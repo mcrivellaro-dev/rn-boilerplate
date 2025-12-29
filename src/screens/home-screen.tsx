@@ -42,6 +42,8 @@ export function HomeScreen() {
   const [currentIndex, setCurrentIndex] = useState<number>(-1);
   const [modalVisible, setModalVisible] = useState(true);
 
+  const [selectedSkillIndex, setSelectedSkillIndex] = useState(-1);
+
   const { user, setUser } = useAuth();
   const { works, setWorks } = useWorks();
 
@@ -67,9 +69,34 @@ export function HomeScreen() {
   }, []);
 
   useEffect(() => {
-    console.log('USER', user);
-    console.log('WORKS', works);
+    // console.log('USER', user);
+    // console.log('WORKS', works);
   }, [user, works]);
+
+  useEffect(() => {
+    if (works) {
+      // console.log('current work', works[currentIndex]);
+      // console.log('current skill index', selectedSkillIndex);
+    }
+  }, [selectedSkillIndex]);
+
+  const handleNewSkillValue = (value: boolean) => {
+    console.log('current work', worksList[currentIndex]);
+    console.log('current skill index', selectedSkillIndex);
+
+    console.log('NEW VALUE', value);
+
+    if (currentIndex > -1 && selectedSkillIndex > -1) {
+      const newWorksList = worksList;
+      const workToChange = worksList[currentIndex];
+      // newWorksList.splice(currentIndex, 1);
+      console.log('NEW WORKS LIST', newWorksList);
+      console.log('workTochange', workToChange);
+      workToChange.skills[selectedSkillIndex].skillOwned = value;
+      newWorksList[currentIndex] = workToChange;
+      setWorksList(newWorksList);
+    }
+  };
 
   return (
     <View style={{ ...styles.pageContainer, paddingBottom: insets.bottom }}>
@@ -78,6 +105,9 @@ export function HomeScreen() {
           modalVisible={modalVisible}
           setModalVisible={setModalVisible}
           selectedWork={works ? works[currentIndex] : null}
+          selectedSkillIndex={selectedSkillIndex}
+          setSelectedSkillIndex={setSelectedSkillIndex}
+          handleNewSkillValue={handleNewSkillValue}
         />
       )}
 
