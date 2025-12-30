@@ -12,8 +12,6 @@ import { SkillsList } from './skills-list';
 import { useReducer, useState } from 'react';
 import { SetSkillPage } from './set-skill-page';
 
-function skillsReducer(state, action) {}
-
 export function HomeCardDetailsModal({
   modalVisible,
   setModalVisible,
