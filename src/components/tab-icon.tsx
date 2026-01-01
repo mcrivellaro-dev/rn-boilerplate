@@ -109,7 +109,7 @@ export function TabIcon({
           marginBottom: 8,
         }}
       >
-        {t('tabs.' + label)}
+        {label}
       </Text>
     </PlatformPressable>
   );

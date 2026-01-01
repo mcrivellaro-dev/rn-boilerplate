@@ -4,7 +4,7 @@ import {
 } from '@react-navigation/native-stack';
 import { HomeScreen } from '../screens/home-screen';
 import { NavigationContainer, useTheme } from '@react-navigation/native';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import {
   BottomTabNavigationOptions,
   createBottomTabNavigator,
@@ -19,6 +19,7 @@ import { NotificationsScreen } from '../screens/notifications-screen';
 import HomeHeader from '../components/home-header';
 import { SearchScreen } from '../screens/search-screen';
 import { HomeCardDetailsScreen } from '../screens/home-card-details';
+
 // import { StackNavigationProp } from '@react-navigation/stack';
 
 // const Stack = createNativeStackNavigator();
@@ -98,7 +99,8 @@ export function TabsStack() {
         component={WorksScreen}
         options={{
           ...tabScreenOptions,
-          title: 'myWorks',
+          title: 'I miei lavori',
+          // headerTitle: () => <WorksHeader />,
         }}
       />
       <Tab.Screen

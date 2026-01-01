@@ -87,11 +87,11 @@ export function HomeScreen() {
     console.log('NEW VALUE', value);
 
     if (currentIndex > -1 && selectedSkillIndex > -1) {
-      const newWorksList = worksList;
-      const workToChange = worksList[currentIndex];
+      const newWorksList = [...worksList];
+      const workToChange = { ...worksList[currentIndex] };
       // newWorksList.splice(currentIndex, 1);
-      console.log('NEW WORKS LIST', newWorksList);
-      console.log('workTochange', workToChange);
+      // console.log('NEW WORKS LIST', newWorksList);
+      // console.log('workTochange', workToChange);
       workToChange.skills[selectedSkillIndex].skillOwned = value;
       newWorksList[currentIndex] = workToChange;
       setWorksList(newWorksList);

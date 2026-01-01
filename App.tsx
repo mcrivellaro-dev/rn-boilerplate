@@ -45,15 +45,16 @@ function App() {
 
   return (
     <Provider store={store}>
-      {/* <AuthProvider>
+      <AuthProvider>
         <WorksProvider>
-          
+          <SafeAreaProvider>
+            <StatusBar
+              barStyle={isDarkMode ? 'dark-content' : 'dark-content'}
+            />
+            <AppRootStack />
+          </SafeAreaProvider>
         </WorksProvider>
-      </AuthProvider> */}
-      <SafeAreaProvider>
-        <StatusBar barStyle={isDarkMode ? 'dark-content' : 'dark-content'} />
-        <AppRootStack />
-      </SafeAreaProvider>
+      </AuthProvider>
     </Provider>
   );
 }
