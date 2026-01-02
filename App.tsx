@@ -31,6 +31,7 @@ import { Provider } from 'react-redux';
 import { store } from './src/store';
 import SplashScreen from 'react-native-splash-screen';
 import { AuthProvider, WorksProvider } from './src/app-state-context';
+import "./global.css"
 
 function App() {
   const initTranslations = async () => {
