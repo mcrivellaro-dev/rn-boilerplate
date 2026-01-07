@@ -40,7 +40,7 @@ export function HomeScreen() {
   const placeholderValue = 'Padova, Veneto Veneto'; // TODO
   const [worksList, setWorksList] = useState<any[]>([]);
   const [currentIndex, setCurrentIndex] = useState<number>(-1);
-  const [modalVisible, setModalVisible] = useState(true);
+  const [modalVisible, setModalVisible] = useState(false);
 
   const [selectedSkillIndex, setSelectedSkillIndex] = useState(-1);
 
@@ -99,7 +99,7 @@ export function HomeScreen() {
   };
 
   return (
-    <View style={{ ...styles.pageContainer, paddingBottom: insets.bottom }}>
+    <View style={{ ...styles.pageContainer }}>
       {currentIndex >= 0 && (
         <HomeCardDetailsModal
           modalVisible={modalVisible}

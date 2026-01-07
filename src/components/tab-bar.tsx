@@ -1,11 +1,5 @@
-import Ionicons from '@react-native-vector-icons/ionicons';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
-import { PlatformPressable } from '@react-navigation/elements';
-import { useLinkBuilder, useTheme } from '@react-navigation/native';
-import { useEffect, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Animated, Easing, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { View } from 'react-native';
 import { TabIcon } from './tab-icon';
 
 export function AppTabBar({
@@ -17,7 +11,6 @@ export function AppTabBar({
     <View
       style={{
         flexDirection: 'row',
-        position: 'relative',
         backgroundColor: 'white',
       }}
     >
@@ -42,8 +35,8 @@ export function AppTabBar({
           options.tabBarLabel !== undefined
             ? options.tabBarLabel
             : options.title !== undefined
-            ? options.title
-            : route.name;
+              ? options.title
+              : route.name;
 
         return (
           <TabIcon

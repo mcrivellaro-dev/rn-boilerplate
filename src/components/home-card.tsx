@@ -49,10 +49,8 @@ export default function HomeCard({
         <TouchableOpacity
           style={[styles.cardWrapper]}
           onPress={() => {
-            // setVisited(true)
             setCurrentIndex(index);
             setModalVisible(true);
-            // navigation.navigate('cardDetails');
           }}
         >
           <View
@@ -75,11 +73,9 @@ export default function HomeCard({
                 isDetailScreen={false}
                 setModalVisible={setModalVisible}
               />
-              {/* <View style={styles.skillsContainer}>
-              </View> */}
               {work.easyCandidate && (
                 <TouchableOpacity
-                  onPress={() => {}}
+                  onPress={() => { }}
                   style={styles.easyApplyWrapper}
                 >
                   <Ionicons

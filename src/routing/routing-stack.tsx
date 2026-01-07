@@ -19,6 +19,7 @@ import { NotificationsScreen } from '../screens/notifications-screen';
 import HomeHeader from '../components/home-header';
 import { SearchScreen } from '../screens/search-screen';
 import { HomeCardDetailsScreen } from '../screens/home-card-details';
+import { LoginScreen } from '../screens/login-screen';
 
 // import { StackNavigationProp } from '@react-navigation/stack';
 
@@ -70,6 +71,7 @@ const screenOptions = ({ route }: RouteType) => ({
   },
   tabBarActiveTintColor: 'tomato',
   tabBarInactiveTintColor: 'gray',
+
 });
 
 export function TabsStack() {
@@ -168,9 +170,15 @@ export function RootStack() {
 
   return (
     <Stack.Navigator
-      initialRouteName="home"
+      initialRouteName="login"
       screenOptions={rootStackScreenOptions}
     >
+      <Stack.Screen
+        name="login"
+        component={LoginScreen}
+        options={stackScreenOptions}>
+
+      </Stack.Screen>
       <Stack.Screen
         name="home"
         component={TabsStack}

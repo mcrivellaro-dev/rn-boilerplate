@@ -31,6 +31,8 @@ import { Provider } from 'react-redux';
 import { store } from './src/store';
 import SplashScreen from 'react-native-splash-screen';
 import { AuthProvider, WorksProvider } from './src/app-state-context';
+import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics'
+
 import "./global.css"
 
 function App() {

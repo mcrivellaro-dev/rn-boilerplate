@@ -19,7 +19,7 @@ export function TabIcon({
   const { colors } = useTheme();
   const { t } = useTranslation();
 
-  const AnimatedIcon = Animated.createAnimatedComponent(Ionicons);
+  // const AnimatedIcon = Animated.createAnimatedComponent(Ionicons);
   let animatedDimension = useRef(new Animated.Value(16)).current;
 
   // useEffect(() => {
@@ -42,9 +42,10 @@ export function TabIcon({
   //     }
   // }, [isFocused])
 
-  useEffect(() => {}, [animatedDimension]);
+  useEffect(() => { }, [animatedDimension]);
 
   const onPress = () => {
+    console.log('ON PRESS')
     const event = navigation.emit({
       type: 'tabPress',
       target: route.key,
@@ -57,10 +58,15 @@ export function TabIcon({
   };
 
   const onLongPress = () => {
-    navigation.emit({
+    console.log('LONG PRESS')
+    const event = navigation.emit({
       type: 'tabLongPress',
       target: route.key,
+      canPreventDefault: true,
     });
+    if (!isFocused && !event.defaultPrevented) {
+      navigation.navigate(route.name, route.params);
+    }
   };
 
   return (
@@ -84,7 +90,7 @@ export function TabIcon({
         style={{
           flex: 1,
           backgroundColor: isFocused ? colors.primary : 'transparent',
-          maxHeight: 6,
+          maxHeight: 4,
           width: '100%',
           borderBottomEndRadius: isFocused ? 8 : 0,
           borderBottomStartRadius: isFocused ? 8 : 0,

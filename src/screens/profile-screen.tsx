@@ -77,11 +77,6 @@ export function ProfileScreen() {
 
   return (
     <View className="flex-1 items-center justify-center bg-white">
-      <View className="flex-1 mr-8 bg-neutral-500">
-        <Text className="text-xl font-bold text-blue-500">
-          Welcome to Nativewind!
-        </Text>
-      </View>
       <Text className="text-xl font-bold text-blue-500">
         Welcome to Nativewind!
       </Text>

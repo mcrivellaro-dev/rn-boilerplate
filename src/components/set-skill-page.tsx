@@ -24,7 +24,6 @@ export function SetSkillPage({
   selectedSkillIndex,
   handleSkill,
 }: Props) {
-  // console.log('XXX', selectedWork.skills[selectedSkillIndex]);
   const [skillOwned, setSkillOwned] = useState(
     selectedWork.skills[selectedSkillIndex].skillOwned,
   );
