@@ -1,6 +1,7 @@
 import { useEffect } from "react"
-import { Text, View } from "react-native"
+import { ActivityIndicator, Text, View } from "react-native"
 import ReactNativeBiometrics, { BiometryTypes } from 'react-native-biometrics'
+import { SafeAreaProvider } from "react-native-safe-area-context"
 
 const rnBiometrics = new ReactNativeBiometrics({ allowDeviceCredentials: true })
 
@@ -11,8 +12,12 @@ interface Props {
 export const LoginScreen = ({ navigation }: Props) => {
 
   useEffect(() => {
+    // rnBiometrics.deleteKeys().then((result) => {
+    //   console.log('key deleted', result)
+    // })
     rnBiometrics.isSensorAvailable()
       .then((resultObject) => {
+        console.log('resultObject', resultObject)
         const { available, biometryType } = resultObject
 
         if (available && biometryType === BiometryTypes.TouchID) {
@@ -52,7 +57,6 @@ export const LoginScreen = ({ navigation }: Props) => {
                   })
               }
             })
-
         } else {
           console.log('Biometrics not supported')
         }
@@ -60,8 +64,15 @@ export const LoginScreen = ({ navigation }: Props) => {
   }, [])
 
   return (
-    <View>
-      <Text>Login with fingerprint</Text>
-    </View>
+    <SafeAreaProvider>
+      <View style={{
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center'
+      }}>
+        <ActivityIndicator size="large" color="#00ff00" />
+      </View>
+    </SafeAreaProvider>
+
   )
 }
